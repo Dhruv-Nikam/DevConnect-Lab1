@@ -139,5 +139,40 @@ public class Developer {
         this.skills.add(skill);
     }
 
+    public void setSkills(List<String> skills) {
+        this.skills = skills == null ? new ArrayList<>() : new ArrayList<>(skills);
+    }
+
+    public String getLinkedInURL() {
+        return linkedInURL;
+    }
+
+    public void setLinkedInURL(String linkedInURL) {
+        this.linkedInURL = linkedInURL;
+    }
+
+    public String getGitHubURL() {
+        return gitHubURL;
+    }
+
+    public void setGitHubURL(String gitHubURL) {
+        this.gitHubURL = gitHubURL;
+    }
+
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(LocalDateTime updatedAt) {
+        this.updatedAt = updatedAt;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
 
 }

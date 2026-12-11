@@ -38,7 +38,13 @@ public interface DeveloperRepository extends JpaRepository<Developer, Long> {
     /**
     * SELECT COUNT(*) FROM developers WHERE email = ? OR phone_number = ?
      */
-    public boolean existsByEmailOrPhoneNumber(String email, String phoneNumber);
+    @Query("""
+            SELECT COUNT(d) > 0
+            FROM Developer d
+            WHERE d.email = :email OR d.phoneNumber = :phoneNumber
+            """)
+    boolean existsByEmailOrPhoneNumber(@Param("email") String email,
+                                       @Param("phoneNumber") String phoneNumber);
 
 
     /**
